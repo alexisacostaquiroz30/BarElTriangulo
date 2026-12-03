@@ -1,0 +1,6 @@
+{
+  "name": "BARELTRIANGULO",
+  "description": "Bar El Triángulo: desayunos con churros y chocolate denso, tapas variadas a buen precio, terraza y amplio parking gratuito delante.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
