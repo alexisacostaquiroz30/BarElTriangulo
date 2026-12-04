@@ -127,7 +127,7 @@ export function ReviewsSection() {
           <div
             role="group"
             aria-label="Filtrar reseñas por tipo de visita"
-            className="inline-flex flex-wrap items-center gap-1 p-1 bg-[#E7DEC9] rounded-lg border border-[#D9CEB6] self-start"
+            className="grid grid-cols-2 sm:inline-flex w-full sm:w-auto items-center gap-1 p-1 bg-[#E7DEC9] rounded-lg border border-[#D9CEB6] self-start"
           >
             {FILTER_OPTIONS.map((option) => {
               const isActive = activeFilter === option.id;
@@ -137,7 +137,7 @@ export function ReviewsSection() {
                   type="button"
                   onClick={() => setActiveFilter(option.id)}
                   aria-pressed={isActive}
-                  className={`px-3.5 py-2 text-xs sm:text-sm font-medium rounded-md transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9E2A2B] ${
+                  className={`px-3 py-2.5 sm:py-2 text-xs sm:text-sm font-medium rounded-md transition-colors duration-150 whitespace-nowrap text-center cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9E2A2B] ${
                     isActive
                       ? 'bg-[#16100D] text-[#FAF6EE] shadow-xs'
                       : 'text-[#574C43] hover:text-[#1E1713]'

@@ -39,7 +39,7 @@ export default function App() {
                   Camas · Sevilla · {BUSINESS_INFO.direccion} · Abierto desde las 6:00 AM
                 </p>
 
-                <h1 className="font-display text-[clamp(2.35rem,4.4vw,3.75rem)] font-semibold leading-[1.06] tracking-tight text-[#FAF6EE] [text-wrap:balance]">
+                <h1 className="font-display text-[clamp(2rem,4.4vw,3.75rem)] font-semibold leading-[1.08] tracking-tight text-[#FAF6EE] [text-wrap:balance]">
                   Tu punto de encuentro en Camas para desayunar temprano y{' '}
                   <span className="italic font-normal text-[#F5C56B]">tapear sin prisas</span>
                 </h1>

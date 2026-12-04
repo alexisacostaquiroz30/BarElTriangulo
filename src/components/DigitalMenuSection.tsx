@@ -152,11 +152,11 @@ export function DigitalMenuSection() {
         </div>
 
         {/* Category filter tabs */}
-        <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
           <div
             role="group"
             aria-label="Filtrar carta por momento del día"
-            className="inline-flex flex-wrap items-center gap-1 p-1 bg-[#EFE7D8] rounded-lg border border-[#E0D6C3]"
+            className="grid grid-cols-2 sm:inline-flex w-full sm:w-auto items-center gap-1 p-1 bg-[#EFE7D8] rounded-lg border border-[#E0D6C3]"
           >
             {MENU_FILTER_TABS.map((tab) => {
               const isActive = activeCategory === tab.id;
@@ -166,7 +166,7 @@ export function DigitalMenuSection() {
                   type="button"
                   onClick={() => setActiveCategory(tab.id)}
                   aria-pressed={isActive}
-                  className={`px-3.5 py-2 text-xs sm:text-sm font-medium rounded-md transition-colors duration-150 cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9E2A2B] ${
+                  className={`px-3 py-2.5 sm:py-2 text-xs sm:text-sm font-medium rounded-md transition-colors duration-150 cursor-pointer whitespace-nowrap text-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9E2A2B] ${
                     isActive
                       ? 'bg-[#16100D] text-[#FAF6EE] shadow-xs'
                       : 'text-[#574C43] hover:text-[#1E1713]'
@@ -185,7 +185,7 @@ export function DigitalMenuSection() {
 
         {/* Authentic Printed Restaurant Menu Board */}
         {filteredCategories.length === 0 ? (
-          <div className="bg-white border border-[#E5DAC8] rounded-xl p-10 text-center space-y-3 shadow-[0_16px_40px_-15px_rgba(22,16,13,0.1)]">
+          <div className="bg-white border border-[#E5DAC8] rounded-xl p-8 sm:p-10 text-center space-y-3 shadow-[0_16px_40px_-15px_rgba(22,16,13,0.1)]">
             <UtensilsCrossed className="w-6 h-6 text-[#9E2A2B] mx-auto" aria-hidden="true" />
             <p className="font-display text-xl font-semibold text-[#1E1713]">
               No hay platos que coincidan con “{searchQuery}”
@@ -205,8 +205,8 @@ export function DigitalMenuSection() {
             </button>
           </div>
         ) : (
-          <div className="bg-white border border-[#E2D6C1] rounded-xl p-6 sm:p-10 shadow-[0_20px_50px_-15px_rgba(22,16,13,0.12)]">
-            <div className="flex flex-wrap items-center justify-between gap-2 pb-6 mb-8 border-b-2 border-[#1E1713]">
+          <div className="bg-white border border-[#E2D6C1] rounded-xl p-5 sm:p-10 shadow-[0_20px_50px_-15px_rgba(22,16,13,0.12)]">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-5 mb-7 border-b-2 border-[#1E1713]">
               <div>
                 <h3 className="font-display text-2xl font-bold text-[#1E1713] tracking-tight">
                   Bar el Triángulo · La Carta
@@ -217,7 +217,7 @@ export function DigitalMenuSection() {
               </div>
               <a
                 href="#reservas"
-                className="text-xs font-semibold text-[#9E2A2B] hover:underline underline-offset-4 whitespace-nowrap"
+                className="text-xs font-semibold text-[#9E2A2B] hover:underline underline-offset-4 whitespace-nowrap self-start sm:self-auto"
               >
                 Reservar mesa para probarla →
               </a>
@@ -235,21 +235,17 @@ export function DigitalMenuSection() {
                     </span>
                   </div>
 
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-6">
+                  <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-10 gap-y-5">
                     {category.items.map((item) => (
                       <div
                         key={item.id}
-                        className="group p-3 -mx-3 rounded-lg hover:bg-[#FAF6EE] transition-colors duration-150"
+                        className="min-w-0 p-3.5 rounded-lg border border-[#F2EADF] sm:border-transparent hover:border-[#E5DAC8] hover:bg-[#FAF6EE] transition-colors duration-150"
                       >
-                        <div className="flex items-baseline gap-3">
-                          <h5 className="font-display text-lg font-semibold text-[#1E1713] shrink-0 max-w-[65%]">
+                        <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 sm:gap-4 min-w-0">
+                          <h5 className="font-display text-lg font-semibold text-[#1E1713] leading-snug min-w-0">
                             {item.nombre}
                           </h5>
-                          <span
-                            aria-hidden="true"
-                            className="flex-1 border-b border-dotted border-[#C9BCAA] translate-y-[-4px]"
-                          />
-                          <span className="text-xs sm:text-sm font-semibold text-[#1E1713] tabular-nums whitespace-nowrap shrink-0">
+                          <span className="text-xs sm:text-sm font-semibold text-[#9E2A2B] sm:text-[#1E1713] tabular-nums sm:text-right shrink-0">
                             {item.precioOrientativo}
                           </span>
                         </div>
